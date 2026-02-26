@@ -1,0 +1,523 @@
+/* ===========================
+   VARIABLES & RESET
+   =========================== */
+:root {
+  --bg-primary: #f6f1e8;
+  --bg-secondary: #ede6da;
+  --text-primary: #2e2a26;
+  --text-muted: #7a6e65;
+  --accent: #8c6a5d;
+  --accent-hover: #b08a7a;
+  --progress: #a4756a;
+  --border: #d9d0c4;
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: "DM Sans", sans-serif;
+  --transition: 300ms ease-out;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* ===========================
+   PROGRESS BAR
+   =========================== */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background-color: var(--progress);
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(1);
+  transition: transform linear 1s;
+  z-index: 999;
+}
+
+.progress-bar.hidden {
+  display: none;
+}
+
+/* ===========================
+   OVERLAY (Rules & Confirm)
+   =========================== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--bg-primary);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  overflow-y: auto;
+  opacity: 1;
+  transition: opacity 400ms ease-out;
+}
+
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal {
+  width: 100%;
+  max-width: 520px;
+  animation: fadeSlideUp 500ms ease-out both;
+}
+
+.modal-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.modal-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  font-weight: 300;
+  line-height: 1.25;
+  color: var(--text-primary);
+  margin-bottom: 28px;
+}
+
+.modal-body {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+  line-height: 1.7;
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ===========================
+   CHECKBOX LIST
+   =========================== */
+.checkbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  line-height: 1.5;
+  position: relative;
+  user-select: none;
+}
+
+.checkbox-item input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.checkmark {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  margin-top: 2px;
+  transition: border-color var(--transition), background-color var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkbox-item input:checked ~ .checkmark {
+  border-color: var(--accent);
+  background-color: var(--accent);
+}
+
+.checkbox-item input:checked ~ .checkmark::after {
+  content: "";
+  width: 4px;
+  height: 8px;
+  border: 1.5px solid white;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg) translateY(-1px);
+  display: block;
+}
+
+/* ===========================
+   SECTIONS
+   — each section = exactly one full screen
+   =========================== */
+.section {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  overflow-y: auto;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 500ms ease-out;
+  background-color: var(--bg-primary);
+  z-index: 1;
+}
+
+.section.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.section.hidden {
+  display: none;
+}
+
+.section-inner {
+  width: 100%;
+  max-width: 540px;
+  animation: fadeSlideUp 500ms ease-out both;
+}
+
+/* ===========================
+   TYPOGRAPHY
+   =========================== */
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+  display: block;
+}
+
+.result-eyebrow {
+  font-size: 1.1rem;
+  letter-spacing: 0.3em;
+  text-transform: none;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 5.5vw, 2.6rem);
+  font-weight: 300;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-bottom: 28px;
+}
+
+.confession-question {
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 4vw, 1.9rem);
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--text-primary);
+  margin-bottom: 32px;
+  font-style: italic;
+}
+
+.prose {
+  margin-bottom: 36px;
+}
+
+.prose p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  line-height: 1.8;
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* ===========================
+   TIMER
+   =========================== */
+.timer-display {
+  font-family: var(--font-heading);
+  font-size: clamp(2.8rem, 9vw, 4rem);
+  font-weight: 300;
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+  transition: color 600ms ease-out;
+}
+
+.timer-display.urgent {
+  color: var(--accent);
+}
+
+.timer-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  margin-bottom: 32px;
+  font-style: italic;
+}
+
+.timeout-message {
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-style: italic;
+  border-left: 2px solid var(--accent);
+  padding-left: 14px;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+.timeout-message.hidden {
+  display: none;
+}
+
+/* ===========================
+   BUTTONS
+   =========================== */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 14px 24px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  transition: background-color var(--transition), color var(--transition),
+    opacity var(--transition);
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent);
+}
+
+.btn-primary:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.decision-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-accept {
+  flex: 1;
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  padding: 14px 24px;
+  width: 100%;
+  transition: background-color var(--transition);
+  text-align: center;
+  display: block;
+}
+
+.btn-accept:hover {
+  background-color: var(--accent);
+}
+
+.btn-decline {
+  flex: 1;
+  background-color: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 14px 24px;
+  width: 100%;
+  transition: border-color var(--transition), color var(--transition);
+  text-align: center;
+  display: block;
+}
+
+.btn-decline:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+/* ===========================
+   TEXTAREA
+   =========================== */
+.textarea-wrap {
+  margin-bottom: 16px;
+}
+
+.message-input {
+  width: 100%;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 300;
+  line-height: 1.7;
+  padding: 14px 18px;
+  resize: none;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.message-input::placeholder {
+  color: #b0a89e;
+}
+
+.message-input:focus {
+  border-color: var(--accent);
+}
+
+/* ===========================
+   LOCKED STATE
+   =========================== */
+.locked-inner {
+  text-align: center;
+}
+
+.locked-inner .eyebrow {
+  display: block;
+  text-align: center;
+}
+
+/* ===========================
+   ANIMATIONS
+   =========================== */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===========================
+   DESKTOP
+   =========================== */
+@media (min-width: 640px) {
+  .section {
+    padding: 60px 40px;
+  }
+
+  .decision-buttons {
+    flex-direction: row;
+  }
+
+  .overlay {
+    padding: 48px 40px;
+  }
+}
+
+/* ===========================
+   SUBTLE PAPER TEXTURE
+   =========================== */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===========================
+   TYPING EFFECT
+   =========================== */
+.typing-para {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  line-height: 1.8;
+  min-height: 1.8em; /* prevent layout jump */
+}
+
+.typing-para:last-child {
+  margin-bottom: 0;
+}
+
+/* ===========================
+   BUTTON FADE IN
+   =========================== */
+.btn-fade {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 600ms ease-out, transform 600ms ease-out,
+    background-color var(--transition);
+  pointer-events: none;
+  margin-top: 36px;
+}
+
+.btn-fade.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}

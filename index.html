@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Untuk Kamu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- PROGRESS BAR -->
+    <div id="progress-bar" class="progress-bar hidden"></div>
+
+    <!-- RULES MODAL -->
+    <div id="rules-overlay" class="overlay active">
+      <div class="modal" id="rules-modal">
+        <p class="modal-eyebrow">Sebelum lanjut…</p>
+        <h2 class="modal-title">
+          Ada beberapa hal<br />yang perlu kamu pahami.
+        </h2>
+        <div class="checkbox-list">
+          <label class="checkbox-item">
+            <input type="checkbox" class="rule-check" />
+            <span class="checkmark"></span>
+            <span>Saya membaca dengan tenang</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" class="rule-check" />
+            <span class="checkmark"></span>
+            <span>Saya memahami bahwa keputusan ini tidak bisa diulang</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" class="rule-check" />
+            <span class="checkmark"></span>
+            <span>Saya akan menjawab dengan jujur</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" class="rule-check" />
+            <span class="checkmark"></span>
+            <span>Saya memahami halaman ini hanya bisa dibuka sekali</span>
+          </label>
+        </div>
+        <button id="rules-btn" class="btn btn-primary" disabled>
+          Setuju dan Lanjut
+        </button>
+      </div>
+    </div>
+
+    <!-- STORY SECTION -->
+    <section id="story-section" class="section hidden">
+      <div class="section-inner">
+        <p class="eyebrow" id="greeting-story">Hai.</p>
+        <h1 class="section-title">
+          Ada sesuatu yang sudah<br />lama ingin aku sampaikan.
+        </h1>
+        <div class="prose" id="story-prose"></div>
+        <button id="story-btn" class="btn btn-primary btn-fade">
+          Siap Menjawab
+        </button>
+      </div>
+    </section>
+
+    <!-- CONFESSION SECTION -->
+    <section id="confession-section" class="section hidden">
+      <div class="section-inner">
+        <p class="eyebrow" id="greeting-confession">Hai.</p>
+        <div class="timer-display" id="timer-display">02:00</div>
+        <p class="timer-label">Ambil waktumu.</p>
+        <h2 class="confession-question">
+          Mau tidak kamu menjadi bagian dari hidupku,<br />lebih dari sekadar
+          teman?
+        </h2>
+        <div id="timeout-msg" class="timeout-message hidden">
+          Waktu telah berjalan. Mungkin kamu memang butuh waktu lebih lama.
+        </div>
+        <div class="decision-buttons">
+          <button id="accept-btn" class="btn btn-accept">Terima</button>
+          <button id="decline-btn" class="btn btn-decline">Tolak</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFIRMATION MODAL -->
+    <div id="confirm-overlay" class="overlay hidden">
+      <div class="modal">
+        <p class="modal-eyebrow">Tunggu sebentar.</p>
+        <h2 class="modal-title">Kamu yakin dengan<br />keputusan ini?</h2>
+        <p class="modal-body">
+          Setelah ini, halaman tidak bisa dibuka kembali. Keputusanmu akan
+          tersimpan.
+        </p>
+        <div class="modal-actions">
+          <button id="confirm-yes-btn" class="btn btn-primary">
+            Ya, saya yakin
+          </button>
+          <button id="confirm-back-btn" class="btn btn-ghost">Kembali</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT: ACCEPTED -->
+    <section id="accepted-section" class="section hidden">
+      <div class="section-inner">
+        <p class="eyebrow result-eyebrow">✦</p>
+        <h2 class="section-title">Terima kasih sudah<br />memilihku.</h2>
+        <div class="prose">
+          <p>
+            Aku tidak berjanji akan selalu sempurna.<br />Tapi aku berjanji akan
+            selalu berusaha.
+          </p>
+          <p>Sekarang dan nanti.</p>
+        </div>
+        <div class="textarea-wrap">
+          <textarea
+            id="accepted-msg"
+            class="message-input"
+            placeholder="Tulis sesuatu untukku…"
+            rows="4"
+          ></textarea>
+        </div>
+        <button id="accepted-send-btn" class="btn btn-primary">
+          Balas Sekarang
+        </button>
+      </div>
+    </section>
+
+    <!-- RESULT: DECLINED -->
+    <section id="declined-section" class="section hidden">
+      <div class="section-inner">
+        <p class="eyebrow result-eyebrow">—</p>
+        <h2 class="section-title">Terima kasih<br />sudah jujur.</h2>
+        <div class="prose">
+          <p>Keputusanmu tetap aku hormati.</p>
+          <p>Tidak semua hal berakhir sesuai harapan. Dan itu tidak apa-apa.</p>
+        </div>
+        <div class="textarea-wrap">
+          <textarea
+            id="declined-msg"
+            class="message-input"
+            placeholder="Jika kamu ingin mengatakan sesuatu…"
+            rows="4"
+          ></textarea>
+        </div>
+        <button id="declined-send-btn" class="btn btn-primary">
+          Kirim Pesan
+        </button>
+      </div>
+    </section>
+
+    <!-- LOCKED STATE -->
+    <section id="locked-section" class="section hidden">
+      <div class="section-inner locked-inner">
+        <p class="eyebrow result-eyebrow">◈</p>
+        <h2 class="section-title">Halaman ini sudah<br />pernah dibuka.</h2>
+        <div class="prose">
+          <p>Dan sebuah keputusan sudah pernah dibuat.</p>
+          <p>Beberapa hal memang hanya terjadi satu kali.</p>
+        </div>
+      </div>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>
